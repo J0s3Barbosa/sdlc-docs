@@ -15,7 +15,7 @@ flowchart TD
     BRANCH --> EDIT["5. Programar e Testar (pytest / ruff)"]
     EDIT --> COMMIT["6. Commit (git add . + git commit -m 'feat: ...')"]
     COMMIT --> PUSH["7. Push (git push -u origin feat/nome)"]
-    PUSH --> PR["8. Criar Pull Request no GitHub (feat/nome -> main)"]
+    PUSH --> PR["8. Criar Pull Request no GitHub (feat/nome → main)"]
     PR --> CHECK{"Deu conflito com a main?"}
 
     CHECK -->|"Não (Tudo verde!)"| MERGE["9. Merge e Completar PR no GitHub"]
@@ -25,7 +25,7 @@ flowchart TD
     CHECK -->|"Sim (Conflito!)"| C1["C1. Atualizar main local (git switch main + git pull)"]
     C1 --> C2["C2. Trazer main para sua branch (git switch feat/nome + git merge main)"]
     C2 --> C3["C3. Abrir arquivo com conflito e escolher o código certo"]
-    C3 --> C4["C4. Apagar marcadores (<<< === >>>) e rodar testes"]
+    C3 --> C4["C4. Remover marcadores de conflito e rodar testes"]
     C4 --> C5["C5. Salvar resolução (git add . + git commit + git push)"]
     C5 -->|"PR fica sem conflito"| PR
 ```
@@ -39,7 +39,8 @@ GIT & GITHUB DO ZERO AO MERGE
 │
 ├── 1. NO GITHUB (Nuvem)
 │   ├── Acessar github.com e entrar na sua conta
-│   └── Clicar em "New" -> dar nome ao repo -> criar repositório
+│   └── Clicar em "New" -> dar nome ao repo -> marcar "Add a README file" -> criar repositório
+│       (marcar "Add a README file" já cria a branch main pronta para clonar!)
 │
 ├── 2. NO SEU COMPUTADOR (Clone)
 │   ├── Copiar a URL HTTPS do repositório

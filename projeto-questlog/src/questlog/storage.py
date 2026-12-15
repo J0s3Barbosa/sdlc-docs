@@ -29,4 +29,4 @@ def salvar_missoes(caminho: Path, missoes: list[dict[str, Any]]) -> None:
     caminho.parent.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(missoes, ensure_ascii=False, indent=2)
     caminho.write_text(texto, encoding="utf-8")
-    logger.info("Salvo %s missões em %s", len(missoes), caminho)
+    logger.info("Arquivo %s atualizado com %s missão(ões).", caminho, len(missoes))

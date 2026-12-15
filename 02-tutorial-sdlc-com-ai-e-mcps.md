@@ -8,7 +8,7 @@ Se na Trilha 1 você fez cada etapa no braço para entender os fundamentos, agor
 
 Pense em um avião com **piloto** e **copiloto**:
 - **Você é o Piloto:** decide para onde o projeto vai, escolhe as regras, confere os instrumentos e aprova a aterrissagem (o código final).
-- **A IA é o Copiloto:** escreve rascunhos rápido, sugere testes, consulta documentação, lê logs de erro e ajuda a encontrar bugs.
+- **A IA é o Copiloto:** escreve rascunhos rapidamente, sugere testes, consulta documentação, lê logs de erro e ajuda a encontrar bugs.
 
 Se o piloto dormir e deixar o copiloto voar sem conferir nada, o avião pode bater. Por isso a regra número 1 desta trilha é: **a IA acelera, mas você revisa e testa!**
 
@@ -56,7 +56,7 @@ Veja exatamente quais MCPs ajudam em cada fase do ciclo:
 | Fase do SDLC | O que fazer nesta fase | MCP(s) Recomendado(s) | Para que serve na prática |
 | :--- | :--- | :--- | :--- |
 | **1. Planejamento** | Transformar ideia em tarefas, User Stories e Issues | **GitHub MCP Server**, **Linear MCP**, **Notion MCP** | Ler notas de produto no Notion, criar Issues no GitHub ou tickets no Linear sem sair do chat. |
-| **2. Design & Docs** | Consultar bibliotecas atualizadas e desenhar arquitetura | **Context7 MCP**, **Notion MCP** | O **Context7** busca a documentação oficial da versão exata de libs (ex.: `pytest`, `FastAPI`, `Pydantic`) para a IA não inventar código antigo. |
+| **2. Design & Docs** | Consultar bibliotecas atualizadas e desenhar arquitetura | **Context7 MCP**, **Notion MCP** | O **Context7** busca a documentação oficial da versão exata de bibliotecas (libs como `pytest`, `FastAPI`, `Pydantic`) para a IA não inventar código antigo. |
 | **3. Git & Setup** | Conferir histórico, branches e diffs com segurança | **Git MCP Server** (referência oficial `modelcontextprotocol/servers`), **GitHub MCP Server** | Inspecionar `git status`, histórico de commits e branches remotas antes de mexer no código. |
 | **4. Desenvolvimento** | Escrever código Python e evoluir para banco de dados | **Filesystem MCP** (se o Host não tiver acesso nativo ao disco), **Context7 MCP**, **SQLite MCP** | O **SQLite MCP** deixa a IA inspecionar tabelas e testar consultas SQL quando o app cresce além de um simples JSON. |
 | **5. Testes & QA** | Garantir que tudo funciona sem quebrar nada | *(Terminal nativo com `pytest`/`ruff`)* + **Playwright MCP** (`microsoft/playwright-mcp`) | Quando seu projeto virar site/API web, o **Playwright MCP** abre um navegador real, lê a estrutura da página (accessibility snapshot) e testa cliques e formulários. |
@@ -71,7 +71,7 @@ Não tente instalar 10 MCPs no primeiro dia — isso só confunde. Para projetos
    - Pode ser usado via **servidor remoto oficial** (`https://api.githubcopilot.com/mcp/`, autenticado por OAuth ou token) ou **container Docker local** (`ghcr.io/github/github-mcp-server`).
 2. **Context7 MCP:** garante que a IA sempre consulte a documentação mais recente de Python e bibliotecas antes de escrever código.
 
-Exemplo ilustrativo de como clientes MCP configuram o GitHub MCP (nunca coloque tokens reais em arquivos versionados — use variáveis de ambiente ou placeholders como `<SEU_TOKEN_AQUI>`):
+Exemplo ilustrativo de como clientes MCP configuram o GitHub MCP — a chave principal do JSON muda conforme o MCP Host (por exemplo, o VS Code usa `"servers"`, enquanto Claude Desktop e Cursor costumam usar `"mcpServers"`). Nunca coloque tokens reais em arquivos versionados: use variáveis de ambiente ou placeholders como `<SEU_TOKEN_AQUI>`.
 
 ```json
 {
@@ -138,7 +138,7 @@ Veja como conduzir cada fase do SDLC usando a fórmula de ouro dos prompts:
 ### Passo 1 — Planejamento (GitHub MCP / Notion MCP)
 - **MCP usado:** `GitHub MCP Server` (ou `Linear` / `Notion`).
 - **Prompt para o Assistente:**
-  > *"Leia o arquivo `AGENTS.md` e o `src/questlog/core.py`. Quero adicionar um sistema de conquistas (badges) no QuestLog. Crie uma Issue no GitHub pelo GitHub MCP com: 1) objetivo da feature, 2) 3 critérios de aceitação claros (ex.: badge 'Primeiro Passo' ao concluir 1 missão; badge 'Nível 2' ao atingir 100 XP) e 3) checklist de tarefas técnicas."*
+  > *"Leia o arquivo `AGENTS.md` e o `src/questlog/core.py`. Quero adicionar um sistema de conquistas (badges) no QuestLog. Crie uma Issue no GitHub pelo GitHub MCP com: 1) objetivo da feature, 2) 3 critérios de aceitação claros (ex.: badge 'Primeiro Passo' ao concluir 1 missão; badge 'Aprendiz Dedicado' ao atingir 100 XP / Nível 2) e 3) checklist de tarefas técnicas."*
 - **Check do Piloto:** leia a Issue gerada antes de continuar. As regras das conquistas fazem sentido e são simples de testar?
 
 ### Passo 2 — Design & Documentação (Context7 MCP)
@@ -162,7 +162,7 @@ Veja como conduzir cada fase do SDLC usando a fórmula de ouro dos prompts:
 ### Passo 5 — Testes & QA (Pytest, Ruff e Playwright MCP)
 - **Ferramenta:** terminal nativo (`pytest`, `ruff`) + **`Playwright MCP`** (caso o projeto tenha interface web no futuro).
 - **Prompt para o Assistente:**
-  > *"Crie testes em `tests/test_conquistas.py` cobrindo: jogador sem missões (0 conquistas), 1 missão concluída ('Primeiro Passo') e 100+ XP ('Nível 2'). Em seguida, rode `ruff check .` e `pytest -v` e me mostre a saída real dos comandos."*
+  > *"Crie testes em `tests/test_conquistas.py` cobrindo: jogador sem missões (0 conquistas), 1 missão concluída ('Primeiro Passo') e 100+ XP ('Aprendiz Dedicado'). Em seguida, rode `ruff check .` e `pytest -v` e me mostre a saída real dos comandos."*
 - **Dica para projetos Web:** se amanhã você criar um site com Flask/FastAPI para o QuestLog, pode pedir ao assistente: *"Use o Playwright MCP para abrir `http://localhost:8000`, adicionar uma missão na tela e verificar se a conquista apareceu sem erros no console."*
 - **Check do Piloto:** **nunca** aceite apenas *"pronto, deve funcionar"*. Exija ver a saída real do `pytest` e do `ruff` passando!
 
@@ -183,12 +183,14 @@ Veja como conduzir cada fase do SDLC usando a fórmula de ouro dos prompts:
 - **MCP usado:** `GitHub MCP Server`.
 - **Prompt para o Assistente:**
   > *"Após o merge na `main`, atualize a versão para `1.1.0` em `pyproject.toml` e `src/questlog/__init__.py`, crie a tag anotada `v1.1.0` e gere um rascunho de Release Notes no GitHub explicando as novidades para usuários."*
+- **Check do Piloto:** confira se `pyproject.toml` e `__init__.py` mostram a mesma versão (`1.1.0`), se todos os testes continuam passando na `main` e se o texto das Release Notes não expõe informações internas.
 
 ### Passo 9 — Monitoramento & Caça a Bugs (Sentry MCP + GitHub MCP)
 - **MCP usado:** `Sentry MCP` + `GitHub MCP Server`.
 - Quando um app está online com usuários reais, erros inesperados vão para ferramentas como o Sentry.
 - **Prompt para o Assistente:**
   > *"Consulte os erros mais recentes no Sentry MCP, identifique o arquivo e a linha do stack trace, crie um teste no `pytest` que reproduza exatamente esse bug e abra uma branch `fix/...` com a correção."*
+- **Check do Piloto:** confirme que o novo teste falhava antes da correção (provando que reproduz o bug) e passou depois, sem quebrar nenhum teste antigo.
 
 ---
 
