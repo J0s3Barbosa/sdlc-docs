@@ -1,0 +1,20 @@
+# Ambientes virtuais e caches do Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Empacotamento
+*.egg-info/
+dist/
+build/
+
+# Segredos e variáveis locais (NUNCA suba isso para o GitHub!)
+.env
+.env.local
+
+# Arquivo de save gerado localmente durante testes manuais
+quests.json
