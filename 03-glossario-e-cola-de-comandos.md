@@ -31,6 +31,8 @@ Esqueceu o que significa uma palavra em inglês ou qual comando usar no terminal
 | **AI Assistant** | Assistente de inteligência artificial integrado ao seu editor ou terminal para ajudar a programar. |
 | **MCP (*Model Context Protocol*)** | Padrão aberto ("cabo USB-C da IA") que conecta seu assistente a ferramentas externas como GitHub, Docs, Playwright e bancos de dados. |
 | **MCP Host / MCP Server** | **Host** é o app da IA que você usa; **Server** é o conector que dá acesso a uma ferramenta externa. |
+| **Rule (Regra de IA)** | Arquivo de regras permanentes do projeto (ex.: `.cursor/rules/*.mdc`, `CLAUDE.md`, `.github/copilot-instructions.md`) que define padrões fixos para a IA. |
+| **Skill (`SKILL.md`)** | Pacote reutilizável sob demanda (padrão aberto Agent Skills) que ensina à IA um fluxo completo de vários passos em um único comando (ex.: `/sdlc-fluxo`). |
 | **Prompt** | O pedido ou instrução que você escreve para o AI Assistant. |
 | **Alucinação (de IA)** | Quando a IA inventa uma função, biblioteca ou resposta errada com cara de verdade. Por isso rodamos sempre `pytest` e `ruff`! |
 

@@ -45,7 +45,10 @@ Você tem **duas trilhas completas** e um projeto pronto para comparar:
 4. **[04-mindmap-git-github.md](./04-mindmap-git-github.md) — Mapa Mental: Git e GitHub**
    - Fluxo visual do zero até o Merge do PR, incluindo o ciclo passo a passo para resolver conflitos.
 
-5. **[projeto-questlog/](./projeto-questlog/) — Projeto Prático de Referência**
+5. **[05-guia-rapido-skills-e-rules.md](./05-guia-rapido-skills-e-rules.md) — Guia Rápido: Skills e Rules (Cursor, Claude Code e VS Code)**
+   - Passo a passo direto e templates prontos para criar Rules fixas e Skills que automatizam fluxos inteiros (como o SDLC) em 1 comando.
+
+6. **[projeto-questlog/](./projeto-questlog/) — Projeto Prático de Referência**
    - O código completo e funcional do **QuestLog**, pronto para rodar e comparar com o tutorial.
 
 ---
@@ -56,5 +59,6 @@ Você tem **duas trilhas completas** e um projeto pronto para comparar:
 2. Depois de terminar a Trilha 1, vá para a **[Trilha 2 (Modo com AI + MCPs)](./02-tutorial-sdlc-com-ai-e-mcps.md)** para aprender a trabalhar muito mais rápido sem perder o controle do projeto.
 3. Sempre que esquecer um comando ou uma palavra técnica, consulte o **[Glossário e Cola Rápida](./03-glossario-e-cola-de-comandos.md)**.
 4. Para revisar rapidamente como criar um repositório, abrir PR e resolver conflitos, veja o **[Mapa Mental: Git e GitHub](./04-mindmap-git-github.md)**.
+5. Para automatizar seus fluxos (como rodar todo o SDLC em um único comando) no Cursor, Claude Code ou VS Code, consulte o **[Guia Rápido: Skills e Rules](./05-guia-rapido-skills-e-rules.md)**.
 
 Bora começar sua primeira missão!
