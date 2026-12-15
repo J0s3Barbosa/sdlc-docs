@@ -46,7 +46,7 @@ Você tem **duas trilhas completas** e um projeto pronto para comparar:
    - Fluxo visual do zero até o Merge do PR, incluindo o ciclo passo a passo para resolver conflitos.
 
 5. **[05-guia-rapido-skills-e-rules.md](./05-guia-rapido-skills-e-rules.md) — Guia Rápido: Skills e Rules (Cursor, Claude Code e VS Code)**
-   - Passo a passo direto e templates prontos para criar Rules fixas e Skills que automatizam fluxos inteiros (como o SDLC) em 1 comando.
+   - Passo a passo direto, templates prontos de Rules e Skill completa de SDLC (com mapa mental de triagem, TDD, loops de engenharia/blocker e padrões atuais).
 
 6. **[projeto-questlog/](./projeto-questlog/) — Projeto Prático de Referência**
    - O código completo e funcional do **QuestLog**, pronto para rodar e comparar com o tutorial.
