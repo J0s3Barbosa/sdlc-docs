@@ -85,7 +85,7 @@ Por que separar assim é genial?
 projeto-questlog/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml           # Robô automático de testes no GitHub
+│       └── ci.yml           # Robô automático de testes no GitHub (criado na Fase 7)
 ├── src/
 │   └── questlog/
 │       ├── __init__.py      # Marca a pasta como pacote Python
@@ -255,12 +255,6 @@ target-version = "py310"
 select = ["E", "F", "I", "W"]
 ```
 
-Instale o projeto em **modo editável** (`-e`) junto com as ferramentas de desenvolvimento (`pytest` para testar e `ruff` para revisar o código):
-
-```bash
-pip install -e ".[dev]"
-```
-
 ### 4.2 Criando o pacote em `src/questlog/`
 
 Crie o arquivo `src/questlog/__init__.py`:
@@ -291,7 +285,7 @@ __all__ = [
 ```
 
 Agora crie `src/questlog/core.py` com as regras puras do jogo. Repare em três boas práticas importantes aqui:
-1. **Type hints** (`xp_total: int -> int`): deixam claro o tipo que entra e sai de cada função.
+1. **Type hints** (`def calcular_nivel(xp_total: int) -> int`): deixam claro o tipo que entra e sai de cada função.
 2. **Docstrings** (`"""..."""`): explicam o que a função faz.
 3. **Validações com `ValueError`**: em vez de deixar o programa quebrar lá na frente com dados errados, avisamos o erro na hora.
 
@@ -412,7 +406,7 @@ def salvar_missoes(caminho: Path, missoes: list[dict[str, Any]]) -> None:
     caminho.parent.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(missoes, ensure_ascii=False, indent=2)
     caminho.write_text(texto, encoding="utf-8")
-    logger.info("Salvo %s missões em %s", len(missoes), caminho)
+    logger.info("Arquivo %s atualizado com %s missão(ões).", caminho, len(missoes))
 ```
 
 Crie `src/questlog/cli.py` para os comandos de terminal (`add`, `list`, `done`, `status`):
@@ -545,6 +539,12 @@ from questlog.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())
+```
+
+Agora que o `pyproject.toml` e a pasta `src/questlog/` já existem, instale o projeto em **modo editável** (`-e`) junto com as ferramentas de desenvolvimento (`pytest` para testar e `ruff` para revisar o código):
+
+```bash
+pip install -e ".[dev]"
 ```
 
 ### 4.3 Testando manualmente e verificando o estilo (PEP 8 + Ruff)
@@ -693,6 +693,10 @@ git push -u origin main
 git push -u origin feat/sistema-xp
 ```
 
+> **Dica de primeiro acesso:** no primeiro `git push`, o Git abre uma janela do navegador para você entrar na sua conta do GitHub (o GitHub não aceita mais senha digitada direto no terminal).
+>
+> **Para visualizar todo o fluxo de Git/GitHub (incluindo como resolver conflitos):** veja o mapa mental em [04-mindmap-git-github.md](./04-mindmap-git-github.md).
+
 ### 6.2 Abrindo o Pull Request e fazendo Auto-Revisão
 No GitHub, clique em **"Compare & pull request"** e preencha uma descrição clara:
 
@@ -768,7 +772,15 @@ jobs:
         run: pytest -v
 ```
 
-Faça commit, suba a branch, abra um PR e olhe a mágica acontecer na aba **Checks** do PR (e na aba **Actions** do GitHub): um sinal verde aparece mostrando que o robô aprovou seu código! Depois faça o merge para a `main` e dê `git pull origin main`.
+Salve no Git e suba a branch para abrir o Pull Request:
+
+```bash
+git add .github/workflows/ci.yml
+git commit -m "ci: adiciona workflow de ruff e pytest no GitHub Actions"
+git push -u origin ci/github-actions
+```
+
+Abra o PR no GitHub e olhe a mágica acontecer na aba **Checks** do PR (e na aba **Actions** do GitHub): um sinal verde aparece mostrando que o robô aprovou seu código! Depois faça o merge para a `main` e dê `git pull origin main`.
 
 *(E o **CD — Entrega/Deploy Contínuo**? É quando, depois do sinal verde da CI, outro passo automático do robô publica o pacote no PyPI ou atualiza o site no ar!)*
 
@@ -817,7 +829,16 @@ Experimente rodar o QuestLog com `--verbose`:
 questlog --verbose add "Testar logs" --xp 30
 ```
 
-Você vai ver mensagens como `INFO | questlog.core | Missão criada: #1 'Testar logs' (+30 XP)`. Em sistemas grandes na nuvem, esses logs vão para painéis de monitoramento que avisam na hora se algo quebrar!
+Você vai ver mensagens de `INFO` mostrando passo a passo o que aconteceu por baixo dos panos:
+
+```text
+INFO | questlog.storage | Arquivo quests.json ainda não existe; iniciando lista vazia.
+INFO | questlog.core | Missão criada: #1 'Testar logs' (+30 XP)
+INFO | questlog.storage | Arquivo quests.json atualizado com 1 missão(ões).
+Missão #1 criada: Testar logs (+30 XP)
+```
+
+Em sistemas grandes na nuvem, esses logs vão para painéis de monitoramento que avisam na hora se algo quebrar!
 
 ### 9.2 Como corrigir um bug do jeito profissional (Hotfix)
 Suponha que alguém abriu uma Issue dizendo: *"Quando passo um arquivo JSON vazio, deu erro!"* (Aliás, já tratamos isso em `storage.py`, mas vamos imaginar um bug novo qualquer). O fluxo de manutenção é:

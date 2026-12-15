@@ -8,7 +8,7 @@ Aqui você vai aprender o **SDLC** (*Software Development Life Cycle*, ou **Cicl
 
 ## O que é SDLC? (A analogia da casa e do jogo)
 
-Muita gente acha que programar é só sentar e sair digitando código. Mas imagina tentar construir uma casa sem planta, sem saber onde ficam os canos e sem testar se o chuveiro vaza antes de morar nela. Ou imagina lançar um jogo sem planejar as fases, sem salvar o progresso e sem testar se o personagem atravessa a parede!
+Muita gente acha que programar é só sentar e sair digitando código. Mas imagine tentar construir uma casa sem planta, sem saber onde ficam os canos e sem testar se o chuveiro vaza antes de morar nela. Ou imagine lançar um jogo sem planejar as fases, sem salvar o progresso e sem testar se o personagem atravessa a parede!
 
 **SDLC** é o "mapa de fases" que programadores profissionais usam para criar software de um jeito organizado, seguro e sem dor de cabeça. Ele funciona em **ciclo** (como uma roda que gira): quando você lança uma versão, os jogadores/usuários usam, você descobre melhorias ou bugs e começa a próxima rodada!
 
@@ -53,7 +53,8 @@ Você tem **duas trilhas completas** e um projeto pronto para comparar:
 ## Por onde começar?
 
 1. **Comece pela [Trilha 1 (Modo Normal)](./01-tutorial-sdlc-normal.md)**. Mesmo que você já use IA, aprender os comandos básicos de Git e testes na mão evita que você fique perdido quando algo der errado.
-2. Depois de terminar a Trilha 1, vá para a **[Trilha 2 (Modo com AI + MCPs)](./02-tutorial-sdlc-com-ai-e-mcps.md)** para aprender a trabalhar 5x mais rápido sem perder o controle do projeto.
+2. Depois de terminar a Trilha 1, vá para a **[Trilha 2 (Modo com AI + MCPs)](./02-tutorial-sdlc-com-ai-e-mcps.md)** para aprender a trabalhar muito mais rápido sem perder o controle do projeto.
 3. Sempre que esquecer um comando ou uma palavra técnica, consulte o **[Glossário e Cola Rápida](./03-glossario-e-cola-de-comandos.md)**.
+4. Para revisar rapidamente como criar um repositório, abrir PR e resolver conflitos, veja o **[Mapa Mental: Git e GitHub](./04-mindmap-git-github.md)**.
 
 Bora começar sua primeira missão!
